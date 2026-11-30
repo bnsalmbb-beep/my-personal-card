@@ -1,17 +1,20 @@
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>بطاقتي الشخصية</title>
+
   <style>
     body {
-      font-family: Arial;
+      font-family: Arial, sans-serif;
       background: #eef2f7;
       text-align: center;
       padding: 40px 15px;
     }
+
     .card {
       background: white;
       padding: 25px;
@@ -20,24 +23,34 @@
       margin: auto;
       box-shadow: 0 4px 15px #ccc;
     }
+
     input, button {
       width: 100%;
       padding: 12px;
       margin: 8px 0;
       box-sizing: border-box;
       border-radius: 8px;
+      font-size: 16px;
     }
+
     button {
       background: #1677ff;
       color: white;
       border: none;
+      cursor: pointer;
     }
+
+    button:hover {
+      background: #0056cc;
+    }
+
     #result {
       margin-top: 20px;
       font-size: 20px;
     }
   </style>
 </head>
+
 <body>
 
   <div class="card">
@@ -55,10 +68,10 @@
 
   <script>
     function showCard() {
-      let name = document.getElementById("name").value;
+      let name = document.getElementById("name").value.trim();
       let age = document.getElementById("age").value;
 
-      if (name.trim() === "" || age === "") {
+      if (name === "" || age === "") {
         alert("دخل الاسم والعمر");
         return;
       }
