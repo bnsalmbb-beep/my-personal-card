@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بطاقتي الشخصية</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef2f7;
+      text-align: center;
+      padding: 40px 15px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 350px;
+      margin: auto;
+      box-shadow: 0 4px 15px #ccc;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      box-sizing: border-box;
+      border-radius: 8px;
+    }
+    button {
+      background: #1677ff;
+      color: white;
+      border: none;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>بطاقتي الشخصية 👋</h2>
+    <p>دخل المعلومات ديالك</p>
+
+    <input type="text" id="name" placeholder="الاسم">
+    <input type="number" id="age" placeholder="العمر">
+
+    <button onclick="showCard()">عرض البطاقة</button>
+    <button onclick="clearCard()">مسح المعلومات</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function showCard() {
+      let name = document.getElementById("name").value;
+      let age = document.getElementById("age").value;
+
+      if (name.trim() === "" || age === "") {
+        alert("دخل الاسم والعمر");
+        return;
+      }
+
+      document.getElementById("result").innerHTML =
+        "الاسم: " + name + "<br>العمر: " + age;
+    }
+
+    function clearCard() {
+      document.getElementById("name").value = "";
+      document.getElementById("age").value = "";
+      document.getElementById("result").innerHTML = "";
+    }
+  </script>
+
+</body>
+</html>
