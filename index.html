@@ -2,131 +2,80 @@
 
 
 <!DOCTYPE html>
-
 <html lang="ar" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>بطاقتي الشخصية</title>
 
 <style>
-
-* {
-
-  box-sizing: border-box;
-
-}
+* { box-sizing: border-box; }
 
 body {
-
   font-family: Arial, sans-serif;
-
-  background: linear-gradient(135deg, #dbeafe, #eef2ff);
-
+  background: linear-gradient(135deg,#dbeafe,#eef2ff);
   text-align: center;
-
   padding: 25px 15px;
-
 }
 
 .card {
-
   background: white;
-
   max-width: 380px;
-
   margin: auto;
-
   padding: 25px;
-
   border-radius: 22px;
-
   box-shadow: 0 8px 25px #0002;
-
 }
 
-h1 {
-
-  color: #1677ff;
-
-}
+h1 { color: #1677ff; }
 
 input, button {
-
   width: 100%;
-
   padding: 13px;
-
   margin: 8px 0;
-
   border-radius: 10px;
-
   font-size: 16px;
-
 }
 
-input {
-
-  border: 1px solid #ccc;
-
-}
+input { border: 1px solid #ccc; }
 
 button {
-
   border: none;
-
   background: #1677ff;
-
   color: white;
-
   cursor: pointer;
-
 }
 
-.secondary {
+.secondary { background: #64748b; }
+.download { background: #078b55; }
 
-  background: #64748b;
-
+#photoPreview {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: none;
+  margin: 10px auto;
 }
 
 #result {
-
   display: none;
-
   margin-top: 20px;
-
   padding: 20px;
-
   border: 2px solid #1677ff;
-
   border-radius: 15px;
-
   background: #f8fbff;
-
 }
 
-#photoPreview {
-
-  width: 100px;
-
-  height: 100px;
-
+#resultPhoto {
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
-
   object-fit: cover;
-
   display: none;
-
-  margin: 10px auto;
-
+  margin: auto;
 }
-
 </style>
-
 </head>
 
 <body>
@@ -134,184 +83,241 @@ button {
 <div class="card">
 
 <button class="secondary" onclick="changeLanguage()">
-
 العربية / Français
-
 </button>
 
 <h1 id="title">بطاقتي الشخصية 👋</h1>
-
 <p id="subtitle">أنشئ بطاقتك الشخصية</p>
 
 <input id="name" type="text" placeholder="الاسم">
-
 <input id="age" type="number" placeholder="العمر">
 
 <input id="photo" type="file" accept="image/*"
-
 onchange="previewPhoto(event)">
 
 <img id="photoPreview">
 
 <button onclick="showCard()" id="show">
-
 عرض البطاقة
-
 </button>
 
 <button onclick="clearCard()" class="secondary" id="clear">
-
 مسح المعلومات
-
 </button>
 
 <div id="result">
-
-<img id="resultPhoto"
-
-style="width:90px;height:90px;border-radius:50%;object-fit:cover;display:none">
-
+<img id="resultPhoto">
 <h2 id="resultName"></h2>
-
 <p id="resultAge"></p>
 
-<button onclick="window.print()" id="print">
-
-طباعة البطاقة
-
+<button onclick="downloadCard()" class="download" id="download">
+تحميل البطاقة PNG
 </button>
-
 </div>
 
 </div>
 
 <script>
-
 let french = false;
-
 let photoData = "";
 
 function changeLanguage() {
-
   french = !french;
 
   document.documentElement.lang = french ? "fr" : "ar";
-
   document.documentElement.dir = french ? "ltr" : "rtl";
 
   document.getElementById("title").textContent =
-
     french ? "My Personal Card 👋" : "بطاقتي الشخصية 👋";
 
   document.getElementById("subtitle").textContent =
-
     french ? "Create your personal card" : "أنشئ بطاقتك الشخصية";
 
   document.getElementById("name").placeholder =
-
     french ? "Name / Nom" : "الاسم";
 
   document.getElementById("age").placeholder =
-
     french ? "Age / Âge" : "العمر";
 
   document.getElementById("show").textContent =
-
     french ? "Show Card" : "عرض البطاقة";
 
   document.getElementById("clear").textContent =
-
     french ? "Clear Information" : "مسح المعلومات";
 
-  document.getElementById("print").textContent =
-
-    french ? "Print Card" : "طباعة البطاقة";
-
+  document.getElementById("download").textContent =
+    french ? "Download Card PNG" : "تحميل البطاقة PNG";
 }
 
 function previewPhoto(event) {
-
   const file = event.target.files[0];
-
   if (!file) return;
 
   const reader = new FileReader();
 
   reader.onload = function(e) {
-
     photoData = e.target.result;
 
     const preview = document.getElementById("photoPreview");
-
     preview.src = photoData;
-
     preview.style.display = "block";
-
   };
 
   reader.readAsDataURL(file);
-
 }
 
 function showCard() {
-
   const name = document.getElementById("name").value.trim();
-
   const age = document.getElementById("age").value;
 
   if (name === "" || age === "") {
-
     alert(french ? "Enter your name and age" : "دخل الاسم والعمر");
-
     return;
-
   }
 
   document.getElementById("resultName").textContent =
-
     (french ? "Name: " : "الاسم: ") + name;
 
   document.getElementById("resultAge").textContent =
-
     (french ? "Age: " : "العمر: ") + age;
 
   const resultPhoto = document.getElementById("resultPhoto");
 
   if (photoData) {
-
     resultPhoto.src = photoData;
-
     resultPhoto.style.display = "block";
-
   } else {
-
     resultPhoto.style.display = "none";
-
   }
 
   document.getElementById("result").style.display = "block";
-
 }
 
 function clearCard() {
-
   document.getElementById("name").value = "";
-
   document.getElementById("age").value = "";
-
   document.getElementById("photo").value = "";
-
   document.getElementById("photoPreview").style.display = "none";
-
   document.getElementById("result").style.display = "none";
 
   photoData = "";
-
 }
 
+function downloadCard() {
+  const name = document.getElementById("name").value.trim();
+  const age = document.getElementById("age").value;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 900;
+  canvas.height = 1050;
+
+  const ctx = canvas.getContext("2d");
+
+  // Background
+  const gradient = ctx.createLinearGradient(0, 0, 900, 1050);
+  gradient.addColorStop(0, "#dbeafe");
+  gradient.addColorStop(1, "#eef2ff");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 900, 1050);
+
+  // Card background
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.roundRect(70, 70, 760, 910, 35);
+  ctx.fill();
+
+  // Blue decoration
+  ctx.fillStyle = "#1677ff";
+  ctx.beginPath();
+  ctx.roundRect(70, 70, 760, 18, 9);
+  ctx.fill();
+
+  function finishDrawing() {
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#1677ff";
+    ctx.font = "bold 55px Arial";
+    ctx.direction = french ? "ltr" : "rtl";
+
+    ctx.fillText(
+      french ? "My Personal Card" : "بطاقتي الشخصية",
+      450, 260
+    );
+
+    ctx.fillStyle = "#334155";
+    ctx.font = "bold 42px Arial";
+
+    ctx.fillText(
+      (french ? "Name: " : "الاسم: ") + name,
+      450, 720
+    );
+
+    ctx.fillText(
+      (french ? "Age: " : "العمر: ") + age,
+      450, 810
+    );
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "26px Arial";
+    ctx.fillText("My Personal Card", 450, 920);
+
+    canvas.toBlob(function(blob) {
+      if (!blob) {
+        alert(french ? "Download failed" : "تعذر تحميل الصورة");
+        return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "my-personal-card.png";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }, "image/png");
+  }
+
+  if (photoData) {
+    const img = new Image();
+
+    img.onload = function() {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(450, 475, 115, 0, Math.PI * 2);
+      ctx.clip();
+
+      const scale = Math.max(230 / img.width, 230 / img.height);
+      const w = img.width * scale;
+      const h = img.height * scale;
+
+      ctx.drawImage(img, 450 - w/2, 475 - h/2, w, h);
+      ctx.restore();
+
+      finishDrawing();
+    };
+
+    img.onerror = finishDrawing;
+    img.src = photoData;
+  } else {
+    ctx.fillStyle = "#dbeafe";
+    ctx.beginPath();
+    ctx.arc(450, 475, 115, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#1677ff";
+    ctx.font = "bold 100px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("👤", 450, 510);
+
+    finishDrawing();
+  }
+}
 </script>
 
 </body>
-
 </html>
+
 
